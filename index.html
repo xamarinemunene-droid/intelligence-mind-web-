@@ -123,7 +123,7 @@ input:focus,select:focus{outline:2px solid var(--acc,var(--blue));border-color:v
   <div id="member" class="card prof blk" hidden><div class="av" id="pi">S</div><div><div style="font-size:18px;font-weight:600" id="pn">Student</div><div class="mono" id="pe">email</div></div>
     <div class="kv"><div><span class="mono">Username</span><b class="y" id="pu">—</b></div><div><span class="mono">Phone</span><b id="pp">—</b></div><div><span class="mono">Member since</span><b id="pd">—</b></div></div></div>
   <div class="grid stats">
-    <div class="stat blk"><b>6</b><span class="mono">Courses</span></div><div class="stat blk"><b>5</b><span class="mono">Roadmap stages</span></div>
+    <div class="stat blk"><b>8</b><span class="mono">Courses</span></div><div class="stat blk"><b>7</b><span class="mono">Roadmap stages</span></div>
     <div class="stat blk"><b>100%</b><span class="mono">Hands-on projects</span></div><div class="stat blk"><b>1</b><span class="mono">Capstone portfolio</span></div>
   </div>
 </div></section>
@@ -131,7 +131,7 @@ input:focus,select:focus{outline:2px solid var(--acc,var(--blue));border-color:v
 <section class="pg" id="roadmap" style="--acc:var(--red)"><div class="wrap">
   <div class="mono blk"><b class="sq"></b>Your learning path</div>
   <h2 class="blk">The <em>roadmap.</em></h2>
-  <p class="lead blk">Five stages, each linked to its courses. Select a stop to see what’s unlocked and what’s next.</p>
+  <p class="lead blk">Seven stages, each linked to its courses. Select a stop to see what’s unlocked and what’s next.</p>
   <div class="mono blk" style="margin-top:14px"><span style="color:var(--green)">✓ Unlocked</span> · <span style="color:var(--yellow)">● You are here</span> · 🔒 Yet to unlock</div>
   <svg id="rd" class="blk" viewBox="0 0 1100 300" role="img" aria-label="Learning roadmap"></svg>
   <div id="si" class="card blk"></div>
@@ -151,7 +151,7 @@ input:focus,select:focus{outline:2px solid var(--acc,var(--blue));border-color:v
   <div class="grid en">
     <div class="box blk"><h3>Single course</h3><p>Choose any one course and learn with live projects.</p></div>
     <div class="box blk"><h3>Learning track</h3><p>Take the three AI Learning or three Content Creation courses in sequence.</p></div>
-    <div class="box blk"><h3>Full roadmap</h3><p>All six courses plus the capstone portfolio and certificate.</p></div>
+    <div class="box blk"><h3>Full roadmap</h3><p>All eight courses plus the capstone portfolio and certificate.</p></div>
   </div>
   <div class="btns"><a class="btn p blk" href="#courses" data-go="courses">Browse &amp; unlock courses</a><a class="btn blk" href="#contact" data-go="contact">Talk to us</a></div>
 </div></section>
@@ -231,7 +231,7 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 function setUser(u){me=u;$('#guest').hidden=!!u;$('#member').hidden=!u;
   $('#na').innerHTML=u?'<span class="mono" style="color:var(--green)">'+u.username+'</span><button class="btn s" data-out>Log out</button>':'<button class="btn s" data-open="signin">Sign in</button><button class="btn p s" data-open="signup">Sign up</button>';
   if(u){const nm=u.full_name||'Student';$('#pi').textContent=nm[0].toUpperCase();$('#pn').textContent=nm;$('#pe').textContent='Username sign-in';$('#pu').textContent=u.username;$('#pp').textContent=u.phone||'—';$('#pd').textContent=new Date(u.created_at||Date.now()).toLocaleDateString('en-KE',{year:'numeric',month:'short',day:'numeric'})}
-  const h=states().findIndex(s=>s.here);sel=h<0?4:h;upd()}
+  const h=states().findIndex(s=>s.here);sel=h<0?6:h;upd()}
 function mode(m,msg){all('.panel').forEach(p=>p.hidden=p.dataset.m!==m);$('#cred').hidden=true;$('#rer').textContent='';const e=$('#ser');e.textContent=msg||'';e.className='err';gate=performance.now()+60}
 function openAuth(m,msg){if($('#auth').classList.contains('on'))return mode(m,msg);
   tech(m==='signup'?'SIGN UP // NEW USER':'SIGN IN // AUTH',()=>{$('#auth').classList.add('on');document.documentElement.style.overflow='hidden';mode(m,msg)})}
@@ -301,9 +301,9 @@ async function restoreSession(){
 supabase.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')setUser(null)});
 restoreSession();
 /* courses */
-const CR=[['AI Fundamentals','AI Learning','Understand machine learning, language models and responsible AI use.','Beginner','4 weeks'],['Prompt Engineering','AI Learning','Master prompting with Claude, OpenAI and DeepSeek for work and study.','Beginner','3 weeks'],['AI in Education','AI Learning','Lesson planning, assessment and personalised learning with AI.','Intermediate','4 weeks'],['AI Image & Design','Content Creation','Create visuals and brand assets with Nano Banana and Higgsfield.','Beginner','4 weeks'],['AI Video & Motion','Content Creation','Script, generate and edit short-form video with Seedance and more.','Intermediate','5 weeks'],['Social & Brand Content','Content Creation','Plan, create and schedule AI-powered content for Instagram and TikTok.','Intermediate','4 weeks']];
-const CS=[0,1,3,2,2,3];
-$('#cg').innerHTML=CR.map((c,i)=>'<div class="box blk" id="course-'+i+'"><span class="mono">Stage 0'+(CS[i]+1)+' · '+c[1]+'</span><h3>'+c[0].replace('&','&amp;')+'</h3><p>'+c[2]+'</p><span class="tag">'+c[3]+'</span><span class="tag">'+c[4]+'</span><br><button class="btn p s" data-c="'+i+'"></button></div>').join('');
+const CR=[['AI Fundamentals','AI Learning','Understand machine learning, language models and responsible AI use.','Beginner','4 weeks'],['Prompt Engineering','AI Learning','Master prompting with Claude, OpenAI and DeepSeek for work and study.','Beginner','3 weeks'],['AI in Education','AI Learning','Lesson planning, assessment and personalised learning with AI.','Intermediate','4 weeks'],['AI Image & Design','Content Creation','Create visuals and brand assets with Nano Banana and Higgsfield.','Beginner','4 weeks'],['AI Video & Motion','Content Creation','Script, generate and edit short-form video with Seedance and more.','Intermediate','5 weeks'],['Social & Brand Content','Content Creation','Plan, create and schedule AI-powered content for Instagram and TikTok.','Intermediate','4 weeks'],['MCP & Agents','Agents & MCP','Connect Claude to Higgsfield, Seedance and Blender, and build with AI agents.','Intermediate','4 weeks'],['Claude Engineering School','Claude Engineering','Use Claude Code and AI design to build and ship real products.','Advanced','6 weeks']];
+const CS=[0,1,3,2,2,3,4,5];const MOD={0:'intro',2:'edu',4:'video',6:'mcp',7:'eng'};
+$('#cg').innerHTML=CR.map((c,i)=>'<div class="box blk" id="course-'+i+'"><span class="mono">Stage 0'+(CS[i]+1)+' · '+c[1]+'</span><h3>'+c[0].replace('&','&amp;')+'</h3><p>'+c[2]+'</p><span class="tag">'+c[3]+'</span><span class="tag">'+c[4]+'</span><br><button class="btn p s" data-c="'+i+'"></button> <a class="btn s" data-mod="'+i+'" hidden>Open module →</a></div>').join('');
 const ul=()=>me?ls.g('im_u_'+me.username,[]):[];
 let pi=-1;function unlock(i){if(!me)return openAuth('signin','Sign in to unlock courses.');if(ul().includes(i))return;
   pi=i;$('#pmn').textContent=CR[i][0];$('#mp').value='';$('#pme').textContent='';$('#pm').classList.add('on')}
@@ -311,8 +311,8 @@ $('#pc').onclick=()=>$('#pm').classList.remove('on');
 $('#pay').onclick=()=>{const e=$('#pme');if($('#mp').value.trim().length<4){e.className='err';e.textContent='Enter an M-Pesa code (at least 4 characters).';return}
   ls.s('im_u_'+me.username,[...ul(),pi]);e.className='err g';e.textContent='Unlocked!';upd();setTimeout(()=>$('#pm').classList.remove('on'),700)};
 /* roadmap linked to courses */
-const P=[[80,210],[310,90],[550,200],[790,90],[1020,190]],D='M80,210 C190,210 200,90 310,90 C420,90 440,200 550,200 C660,200 680,90 790,90 C900,90 920,190 1020,190';
-const STG=[['Foundations','What AI is, how models work and the tools landscape.',[0]],['Prompting','Write clear prompts and build repeatable workflows.',[1]],['Create','Generate images, video, copy and design with AI tools.',[3,4]],['Apply','Use AI in education, marketing and daily work.',[2,5]],['Capstone','Ship a portfolio project and earn your certificate. Unlocks when all six courses are unlocked.',[0,1,2,3,4,5]]];
+const P=[[70,210],[235,90],[400,200],[565,90],[730,200],[895,90],[1030,190]],D=P.reduce((d,p,i)=>i?d+' C'+((P[i-1][0]+p[0])/2)+','+P[i-1][1]+' '+((P[i-1][0]+p[0])/2)+','+p[1]+' '+p[0]+','+p[1]:'M'+p[0]+','+p[1],'');
+const STG=[['Foundations','What AI is, how models work and the tools landscape.',[0]],['Prompting','Write clear prompts and build repeatable workflows.',[1]],['Create','Generate images, video, copy and design with AI tools.',[3,4]],['Apply','Use AI in education, marketing and daily work.',[2,5]],['Agents & MCP','Connect Claude to Higgsfield, Seedance and Blender, and build with agents.',[6]],['Claude Engineering','Use Claude Code and AI design to build and ship real products.',[7]],['Capstone','Ship a portfolio project and earn your certificate. Unlocks when all eight courses are unlocked.',[0,1,2,3,4,5,6,7]]];
 function states(){const u=ul(),dn=STG.map(s=>s[2].every(c=>u.includes(c))),h=dn.indexOf(false);return STG.map((s,i)=>({cnt:s[2].filter(c=>u.includes(c)).length,here:i===h,st:dn[i]?'done':i===h?'here':'lock'}))}
 const sub=(s,i)=>s.st==='done'?'UNLOCKED ✓':s.st==='here'?'YOU ARE HERE':'YET TO UNLOCK'+(s.cnt?' '+s.cnt+'/'+STG[i][2].length:'');
 const col=s=>s.st==='done'?'var(--green)':s.st==='here'?'var(--yellow)':'var(--mut)';
@@ -322,11 +322,11 @@ function drawRoad(){const S=states();$('#rd').innerHTML='<path d="'+D+'" fill="n
   (s.here?'<g transform="translate(0,-58)"><rect x="-54" y="-12" width="108" height="22" rx="4" fill="var(--yellow)"/><path d="M-6,10 L0,17 L6,10Z" fill="var(--yellow)"/><text class="ht" y="-1">YOU ARE HERE</text></g>':'')+'</g>'}).join('')}
 function showStage(i){sel=i;const S=states()[i],g=STG[i],u=ul();
   $('#si').innerHTML='<div class="mono" style="color:'+col(S)+'">Stage 0'+(i+1)+' · '+(S.st==='done'?'Unlocked ✓':S.st==='here'?'You are here':'Yet to unlock')+'</div><h3 style="font-size:20px">'+g[0]+'</h3><p>'+g[1]+'</p>'+
-  (i<4?g[2].map(c=>'<div class="cr"><span>'+CR[c][0].replace('&','&amp;')+'</span>'+(u.includes(c)?'<a class="btn s ok" data-go="courses" data-hl="'+c+'" href="#courses">Unlocked ✓ · View</a>':'<a class="btn p s" data-go="courses" data-hl="'+c+'" href="#courses">Yet to unlock · Open</a>')+'</div>').join(''):'<div class="cr"><span>'+S.cnt+'/6 courses unlocked</span><a class="btn p s" data-go="courses" href="#courses">Go to courses</a></div>');
+  (i<6?g[2].map(c=>'<div class="cr"><span>'+CR[c][0].replace('&','&amp;')+'</span>'+(u.includes(c)?'<a class="btn s ok" data-go="courses" data-hl="'+c+'" href="#courses">Unlocked ✓ · View</a>':'<a class="btn p s" data-go="courses" data-hl="'+c+'" href="#courses">Yet to unlock · Open</a>')+'</div>').join(''):'<div class="cr"><span>'+S.cnt+'/8 courses unlocked</span><a class="btn p s" data-go="courses" href="#courses">Go to courses</a></div>');
   all('.nd').forEach(n=>n.classList.toggle('on',+n.dataset.n===i))}
 $('#rd').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g){showStage(+g.dataset.n);scr($('#si h3'),STG[sel][0])}});
 $('#rd').addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showStage(+g.dataset.n)}});
-function upd(){const u=ul();all('[data-c]').forEach(b=>{const o=u.includes(+b.dataset.c);b.textContent=o?'Unlocked ✓':'Unlock · KES 2,500';b.classList.toggle('ok',o);b.classList.toggle('p',!o)});drawRoad();showStage(sel)}
+function upd(){const u=ul();all('[data-c]').forEach(b=>{const o=u.includes(+b.dataset.c);b.textContent=o?'Unlocked ✓':'Unlock · KES 2,500';b.classList.toggle('ok',o);b.classList.toggle('p',!o)});all('[data-mod]').forEach(a=>{const m=MOD[+a.dataset.mod];a.hidden=!(m&&u.includes(+a.dataset.mod));if(m)a.href='modules.html#'+m});drawRoad();showStage(sel)}
 /* start */
 setUser(null);
 {const h=location.hash.slice(1);cur=tgt=NAMES[h]?h:'home';show(cur)}
