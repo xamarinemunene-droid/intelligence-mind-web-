@@ -60,6 +60,9 @@ h2{font-size:clamp(26px,5vw,52px);line-height:1.08;letter-spacing:-.03em;margin:
 const $=s=>document.querySelector(s),rnd=n=>Math.random()*n|0,FX=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const A=['#ff6b4a','#14a594','#ffb400','#6c5ce7'];
 const ls={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MID={intro:0,edu:2,video:4,mcp:6,eng:7};
+function who(){try{const k=Object.keys(localStorage).find(x=>/^sb-.*-auth-token$/.test(x));if(!k)return null;const v=JSON.parse(localStorage.getItem(k)),u=v&&(v.user||(v.currentSession&&v.currentSession.user));return u?((u.user_metadata&&u.user_metadata.username)||(u.email||'').split('@')[0]||null):null}catch(e){return null}}
+function ok(id){const u=who();if(!u)return false;const a=ls.g('im_u_'+u);return Array.isArray(a)&&a.includes(MID[id])}
 const D=[
 {id:'intro',n:'Intro to AI',s:[
 ['c','Beginner’s guide','Introduction to AI',['What AI is, how generative assistants work, and how to use them responsibly',['What AI is','How it works','ChatGPT, Claude, Gemini','Ethics & privacy']],'','d'],
@@ -143,11 +146,12 @@ function build(root){const bl=[...root.querySelectorAll('.blk')];if(!FX){documen
 bl.forEach((e,i)=>setTimeout(()=>{const w=document.createElement('div');w.className='wire';e.appendChild(w);setTimeout(()=>w.classList.add('r'),90);setTimeout(()=>{e.classList.add('in');w.classList.add('g');setTimeout(()=>w.remove(),260)},220)},100+i*80))}
 /* app */
 let ci=0,si=0;const prog=ls.g('imm_p')||{};
-function show(){const c=D[ci],s=c.s[si],st=$('#st');st.innerHTML=R(s,si);const h=st.querySelector('h2');scr(h,s[2]);build(st);
+let lt;function lock(){const c=D[ci],u=who();$('#st').innerHTML='<section class="sl d" style="--a:#ff6b4a"><div class="tg"><i></i>Locked module</div><h2>🔒 '+c.n+'</h2><p class="sub">'+(u?'This module isn’t unlocked on your account yet. Taking you to the purchase page…':'Sign in on the courses page to open your modules. Taking you there…')+'</p><div class="ch"><a href="index.html#courses" style="text-decoration:none"><span style="--a:#14a594">Go to purchase now →</span></a></div></section>';$('#ct').textContent='Locked';$('#pb').style.width='0';$('#pv').disabled=ci==0&&si==0;$('#nx').disabled=true;tabs();clearTimeout(lt);lt=setTimeout(()=>{if(!ok(D[ci].id))location.href='index.html#courses'},2500)}
+function show(){const c=D[ci],s=c.s[si],st=$('#st');if(!ok(c.id)){lock();return}st.innerHTML=R(s,si);const h=st.querySelector('h2');scr(h,s[2]);build(st);
 $('#ct').textContent=(si+1)+' / '+c.s.length;$('#pb').style.width=((si+1)/c.s.length*100)+'%';$('#pv').disabled=ci==0&&si==0;$('#nx').textContent=si==c.s.length-1&&ci<D.length-1?'Next course →':'Next →';$('#nx').disabled=ci==D.length-1&&si==c.s.length-1;
-prog[c.id]=si;ls.s('imm_p',prog);document.querySelectorAll('#tb button').forEach((b,i)=>b.classList.toggle('on',i==ci))}
+prog[c.id]=si;ls.s('imm_p',prog);tabs()}
 function course(i,s){tech('ACCESSING '+D[i].n.toUpperCase(),()=>{ci=i;si=s==null?(prog[D[i].id]||0):s;if(si>=D[i].s.length)si=0;if(location.hash!=='#'+D[i].id)location.hash=D[i].id;show();scrollTo(0,0)})}
-$('#tb').innerHTML=D.map((c,i)=>'<button data-i="'+i+'">'+c.n+'</button>').join('');
+function tabs(){$('#tb').innerHTML=D.map((c,i)=>'<button data-i="'+i+'"'+(i==ci?' class="on"':'')+'>'+(ok(c.id)?'':'🔒 ')+c.n+'</button>').join('')}tabs();
 $('#tb').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!=ci)course(+b.dataset.i)};
 $('#nx').onclick=()=>{if(si<D[ci].s.length-1){si++;show()}else if(ci<D.length-1)course(ci+1,0)};
 $('#pv').onclick=()=>{if(si>0){si--;show()}else if(ci>0){const p=ci-1;course(p,D[p].s.length-1)}};
