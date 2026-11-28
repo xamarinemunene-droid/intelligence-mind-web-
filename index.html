@@ -230,7 +230,7 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 /* auth */
 function setUser(u){me=u;$('#guest').hidden=!!u;$('#member').hidden=!u;
   $('#na').innerHTML=u?'<span class="mono" style="color:var(--green)">'+u.username+'</span><button class="btn s" data-out>Log out</button>':'<button class="btn s" data-open="signin">Sign in</button><button class="btn p s" data-open="signup">Sign up</button>';
-  if(u){const nm=u.full_name||'Student';$('#pi').textContent=nm[0].toUpperCase();$('#pn').textContent=nm;$('#pe').textContent='Username sign-in';$('#pu').textContent=u.username;$('#pp').textContent=u.phone||'—';$('#pd').textContent=new Date(u.created_at||Date.now()).toLocaleDateString('en-KE',{year:'numeric',month:'short',day:'numeric'})}
+  if(u){ls.s('im_who',u.username);const nm=u.full_name||'Student';$('#pi').textContent=nm[0].toUpperCase();$('#pn').textContent=nm;$('#pe').textContent='Username sign-in';$('#pu').textContent=u.username;$('#pp').textContent=u.phone||'—';$('#pd').textContent=new Date(u.created_at||Date.now()).toLocaleDateString('en-KE',{year:'numeric',month:'short',day:'numeric'})}
   const h=states().findIndex(s=>s.here);sel=h<0?6:h;upd()}
 function mode(m,msg){all('.panel').forEach(p=>p.hidden=p.dataset.m!==m);$('#cred').hidden=true;$('#rer').textContent='';const e=$('#ser');e.textContent=msg||'';e.className='err';gate=performance.now()+60}
 function openAuth(m,msg){if($('#auth').classList.contains('on'))return mode(m,msg);
@@ -238,7 +238,7 @@ function openAuth(m,msg){if($('#auth').classList.contains('on'))return mode(m,ms
 function closeAuth(label,after){tech(label,()=>{$('#auth').classList.remove('on');document.documentElement.style.overflow='';after&&after()})}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openAuth(o.dataset.open)}
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,g.dataset.hl==null?null:+g.dataset.hl)}
-  if(e.target.closest('[data-out]')){supabase.auth.signOut().then(()=>tech('SESSION CLOSED',()=>setUser(null)))}
+  if(e.target.closest('[data-out]')){ls.s('im_who',null);supabase.auth.signOut().then(()=>tech('SESSION CLOSED',()=>setUser(null)))}
   const c=e.target.closest('[data-c]');if(c)unlock(+c.dataset.c)});
 $('#x').onclick=()=>closeAuth('CLOSING');
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#pm').classList.remove('on');closeMobileMenu();if($('#auth').classList.contains('on'))closeAuth('CLOSING')}
